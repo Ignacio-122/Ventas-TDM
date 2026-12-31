@@ -24,14 +24,16 @@
                         <p class="text-white-50 mb-5">Ingresa tu Usuario y Contraseña!</p>
 
                                 {% csrf_token %}
-                                {{ form | crispy}}
+                                {{ form|crispy}}
 
                                 <input type="submit" value="Iniciar Sesión" class="btn btn-dark float-right">
                                 <p></p>
                                 <p class="mb-0">¿No tienes cuenta? <a href="{% url "registro" %}"
                                 class="text-white-50 fw-bold">Registrate aqui </a>
                                 <p class="mb-0">¿No has visto nuestros productos? <a href="{% url "index" %}"
-                                    class="text-white-50 fw-bold">Vista la pagina</a>
+                                    class="text-white-50 fw-bold">Vista la pagina aqui</a>
+                                <p class="mb-0">¿Olvidaste tu contraseña? <a href="#"
+                                    class="text-white-50 fw-bold">Recuperala aqui</a>
                         </form>
 
                     
