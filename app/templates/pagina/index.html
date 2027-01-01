@@ -23,19 +23,19 @@
                 <a class="nav-link active" aria-current="page" href="{% url 'index' %}">Inicio</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link" href="#">Gomas</a>
+                <a class="nav-link" href="{% url 'gomas' %}"> Gomas</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link" href="#">Maderos</a>
+                <a class="nav-link" href="{% url 'maderos' %}">Maderos</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link" href="#">Zapatillas</a>
+                <a class="nav-link" href="{% url 'zapatillas' %}">Zapatillas</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link" href="#">Poleras</a>
+                <a class="nav-link" href="{% url 'poleras' %}">Poleras</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link" href="#">Carrito</a>
+                <a class="nav-link" href="#">Carrito <i class="fa-solid fa-cart-shopping"></i></a>
                 </li>
                 {% if user.is_authenticated %}
                     <li class="nav-item dropdown">

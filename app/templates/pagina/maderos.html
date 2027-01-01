@@ -1,0 +1,31 @@
+{% extends "pagina/index.html" %}
+
+{% block contenido %}
+    <div class="d-flex flex-wrap justify-content-center gap-3 p-5"> 
+        {% for producto in productos %}
+            {% if producto.tipo_producto == 'Madero' %}
+                <div class="card text-bg-secondary text-white text-center" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ producto.nombre }}</h5>
+                    </div>
+                    <a href="{% url 'detalle_producto' producto.id_producto %}">
+                            <img src="{{ producto.foto.url }}"
+                                class="card-img-top w-100 object-fit-cover"
+                                alt="{{ producto.nombre }}"
+                                height="280">
+                    </a>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item text-bg-secondary text-white border-secondary">
+                            Precio: ${{ producto.precio }}
+                        </li>
+                    </ul>
+                    <div class="card-body">
+                        <a href="#" class="btn btn-dark">
+                            Añadir al carrito
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endblock contenido %}

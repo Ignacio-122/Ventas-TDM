@@ -53,6 +53,40 @@ def salir(request):
 def index(request):
     return render(request, 'pagina/index.html')
 
+def gomas(request):
+    productos = Producto.objects.all()
+
+    data={
+        'productos': productos
+    }
+    return render(request, 'pagina/gomas.html', data)
+
+def maderos(request):
+    productos = Producto.objects.all()
+    data = {
+        'productos': productos
+    }
+    return render(request, 'pagina/maderos.html', data)
+
+def zapatillas(request):
+    productos = Producto.objects.all()
+    data = {
+        'productos': productos
+    }
+    return render(request, 'pagina/zapatillas.html', data)
+
+def poleras(request):
+    productos = Producto.objects.all()
+    data = {
+        'productos': productos
+    }
+    return render(request, 'pagina/poleras.html', data)
+
+def detalle_producto(request, producto_id):
+    producto = get_object_or_404(Producto, id_producto=producto_id)
+    context = {'producto': producto}
+    return render(request, 'pagina/detalle-producto.html', context)
+
 # vistas del administrador
 
 def agregar_producto(request):
