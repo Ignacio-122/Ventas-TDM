@@ -13,8 +13,9 @@
                             <tr>
                                 <th>ID</th>
                                 <th>Usuario</th>
-                                <th>Cantidad</th>
+                                <th>Cantidad de productos</th>
                                 <th>Total pagado</th>
+                                <th>Estado</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -26,6 +27,17 @@
                                 <td>{{p.usuario}}</td>
                                 <td>{{p.cantidad}}</td>
                                 <td>${{p.total_pagado}}</td>
+                                <td>
+                                    <form class= "d-flex" method="POST" action="{% url 'actualizar_estado_pedido' pedido.id_pedido %}">
+                                        {% csrf_token %}
+                                        <select name="estado" class="form-select">
+                                            {% for key, value in pedido.ESTADOS_PEDIDO %}
+                                                <option value="{{ key }}" {% if pedido.estado == key %}selected{% endif %}>{{ value }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn btn-primary mt-1">Actualizar</button>
+                                    </form>
+                                </td>
                                 <td>
                                     <a href="#" role="button" class="btn btn-dark text-light">
                                         Detalle

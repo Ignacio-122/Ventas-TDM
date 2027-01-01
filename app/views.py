@@ -1,9 +1,10 @@
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render , redirect
 from app.forms import CustomUserCreationForm , CustomLoginForm, ProductoForm
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 
-from app.models import Pedido, Producto
+from app.models import DetallePedido, Pedido, Producto
 from django.contrib.auth.models import User
 
 # Vistas de autenticación de los usuarios
@@ -119,4 +120,19 @@ def listar_pedidos(request):
     }
     
     return render(request, 'administrador/listar-pedidos.html', data)
+
+def actualizar_estado_pedido(request, pedido_id):
+    pedido = get_object_or_404(Pedido, id=pedido_id)
+    nuevo_estado = request.POST.get('estado')
+    if nuevo_estado and nuevo_estado in dict(Pedido.ESTADOS_PEDIDO).keys():
+        pedido.estado = nuevo_estado
+        pedido.save()
+        return redirect('pedidos_adm')
+    return HttpResponse(status=400) 
+
+def detalle_pedido(request, pedido_id):
+    pedido = get_object_or_404(Pedido, id=pedido_id)
+    productos = DetallePedido.objects.filter(pedido=pedido)
+    context = {'pedido':pedido,'productos':productos}
+    return render(request,"administrador/detalle-pedido.html", context)
 
