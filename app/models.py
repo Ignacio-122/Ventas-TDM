@@ -4,8 +4,18 @@ from django.contrib.auth.models import User
 # Create your models here.
 
 class Producto(models.Model):
+
+    class TipoProducto(models.TextChoices):
+        GOMA = 'Goma', 'Goma'
+        MADERO = 'Madero', 'Madero'
+        ZAPATILLA = 'Zapatilla', 'Zapatilla'
+        POLERA = 'Polera', 'Polera'
+
     id_producto = models.AutoField(primary_key=True)
-    tipo_producto = models.CharField(max_length=100)
+    tipo_producto = models.CharField(
+        max_length=100,
+        choices=TipoProducto.choices
+    )
     nombre = models.CharField(max_length=100)
     descripcion = models.TextField()
     foto = models.ImageField(upload_to='productos/')
