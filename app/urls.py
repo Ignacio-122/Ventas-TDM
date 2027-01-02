@@ -20,4 +20,9 @@ urlpatterns = [
 	path('zapatillas/', views.zapatillas, name='zapatillas'),
 	path('poleras/', views.poleras, name='poleras'),
 	path('detalle-producto/<int:producto_id>/', views.detalle_producto, name='detalle_producto'),
+	path('carrito/',views.carrito_compra,name='carrito_compra'),
+	path('carrito/agregar/<int:producto_id>/',views.agregar_carrito,name='agregar_carrito'),
+	path('carrito/modificar/<int:detalle_id>/',views.modificar_cantidad,name='modificar_cantidad'),
+	path('carrito/eliminar/<int:detalle_id>/',views.eliminar_carrito,name='eliminar_carrito'),
+	path('carrito/confirmar/',views.confirmar_compra,name='confirmar_compra'),
 ]

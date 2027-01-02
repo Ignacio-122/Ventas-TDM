@@ -2,67 +2,355 @@
 
 {% block contenido %}
 
-        <div class="container bg-secondary accordion p-3 rounded">
-            <div >
-                <h3 class="text-center text-white">Productos registrados</h3>
-                <p><a href="{% url "agregar_producto" %}" class="nodecolink link-light"><i class="a-solid fa-plus" aria-hidden="true"></i> Agregar producto </p></a>
-            </div>
-            <div class="container">
-                <div class="mt-4  table-responsive">
-                    <table class="table table-dark table-striped">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Imagen</th>
-                                <th>Producto</th>
-                                <th>Valor</th>
-                                <th>Stock</th>
-                                <th>Fecha ingreso</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for p in productos %}
-                    
-                                <tr>    
-                                    <td>{{p.id_producto}}</td>
-                                    <td><img src="{{p.foto.url}}" alt="foto" height="50"> </td>
-                                    <td>{{p.nombre}}</td>
-                                    <td>${{p.precio}}</td>
-                                    <td>{{p.stock}}</td>
-                                    <td>{{p.fecha_registro}}</td>
-                                    <td>
-                                        <a href="{% url 'modificar_producto' p.id_producto %}" role="button" class="btn btn-warning text-light"><i
-                                                class="fa-solid fa-pen text-white" aria-hidden="true"></i></a>
-                                        <a role="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="fa fa-trash"
-                                                aria-hidden="true"></i></a>
+<div class="container py-5">
 
-                                        <!-- Modal -->
-                                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row justify-content-end align-items-md-center mb-4 gap-3">
+
+        <div class="d-flex flex-column flex-sm-row gap-2">
+
+            <!-- Filtro de productos -->
+            <select class="form-select"
+                    id="filtroProducto"
+                    aria-label="Filtrar productos">
+
+                <option value="todos" selected>Todos los productos</option>
+                <option value="Goma">Gomas</option>
+                <option value="Madero">Maderos</option>
+                <option value="Zapatilla">Zapatillas</option>
+                <option value="Polera">Poleras</option>
+
+            </select>
+
+            <!-- Agregar producto -->
+            <a href="{% url 'agregar_producto' %}"
+               class="btn btn-secondary text-nowrap">
+
+                <i class="fa-solid fa-plus me-1"></i>
+                Agregar producto
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Tabla de productos -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <!-- Encabezado de la tarjeta -->
+        <div class="card-header bg-dark text-white py-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h5 class="mb-0 fw-bold">
+                    <i class="fa-solid fa-boxes-stacked me-2"></i>
+                    Listado de productos
+                </h5>
+
+                <span class="badge bg-light text-dark fs-6">
+                    {{ productos|length }} productos
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th class="py-3 ps-4">ID</th>
+                            <th>Imagen</th>
+                            <th>Producto</th>
+                            <th>Valor</th>
+                            <th>Stock</th>
+                            <th>Fecha ingreso</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaProductos">
+
+                        {% for p in productos %}
+
+                        <tr data-tipo="{{ p.tipo_producto }}">
+
+                            <!-- ID -->
+                            <td class="ps-4">
+
+                                <span class="fw-bold">
+                                    #{{ p.id_producto }}
+                                </span>
+
+                            </td>
+
+                            <!-- Imagen -->
+                            <td>
+
+                                <img src="{{ p.foto.url }}"
+                                     alt="{{ p.nombre }}"
+                                     width="55"
+                                     height="55"
+                                     class="rounded-3 object-fit-cover">
+
+                            </td>
+
+                            <!-- Nombre -->
+                            <td>
+
+                                <span class="fw-semibold">
+                                    {{ p.nombre }}
+                                </span>
+
+                            </td>
+
+                            <!-- Precio -->
+                            <td>
+
+                                <span class="fw-bold text-success">
+                                    ${{ p.precio }}
+                                </span>
+
+                            </td>
+
+                            <!-- Stock -->
+                            <td>
+
+                                <span class="badge bg-secondary rounded-pill px-3 py-2">
+                                    {{ p.stock }} unidades
+                                </span>
+
+                            </td>
+
+                            <!-- Fecha -->
+                            <td>
+
+                                <span class="text-secondary">
+                                    {{ p.fecha_registro }}
+                                </span>
+
+                            </td>
+
+                            <!-- Acciones -->
+                            <td>
+
+                                <div class="d-flex justify-content-center gap-2">
+
+                                    <!-- Modificar producto -->
+                                    <a href="{% url 'modificar_producto' p.id_producto %}"
+                                       class="btn btn-outline-primary btn-sm"
+                                       title="Modificar producto">
+
+                                        <i class="fa-solid fa-pen"></i>
+
+                                    </a>
+
+                                    <!-- Eliminar producto -->
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalEliminar{{ p.id_producto }}"
+                                            title="Eliminar producto">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <!-- Modal de confirmación -->
+                                <div class="modal fade"
+                                     id="modalEliminar{{ p.id_producto }}"
+                                     tabindex="-1"
+                                     aria-labelledby="modalEliminarLabel{{ p.id_producto }}"
+                                     aria-hidden="true">
+
+                                    <div class="modal-dialog modal-dialog-centered">
+
+                                        <div class="modal-content text-dark">
+
                                             <div class="modal-header">
-                                                <h1 class="modal-title fs-5" id="exampleModalLabel">¿Estás seguro de realizar esta accion?</h1>
+
+                                                <h5 class="modal-title fw-bold"
+                                                    id="modalEliminarLabel{{ p.id_producto }}">
+
+                                                    ¿Eliminar producto?
+
+                                                </h5>
+
+                                                <button type="button"
+                                                        class="btn-close"
+                                                        data-bs-dismiss="modal"
+                                                        aria-label="Cerrar">
+                                                </button>
+
                                             </div>
+
                                             <div class="modal-body">
-                                                El producto será eliminado permanentemente y no podrá ser recuperado.
+
+                                                ¿Estás seguro de que deseas eliminar el producto
+                                                <strong>{{ p.nombre }}</strong>?
+
+                                                <p class="text-danger mb-0 mt-2">
+                                                    Esta acción es permanente y no podrá deshacerse.
+                                                </p>
+
                                             </div>
+
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                                <a href="{% url 'eliminar_producto' p.id_producto %}" role="button" class="btn btn-danger">Eliminar</a>
+
+                                                <button type="button"
+                                                        class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">
+
+                                                    Cancelar
+
+                                                </button>
+
+                                                <a href="{% url 'eliminar_producto' p.id_producto %}"
+                                                   class="btn btn-danger">
+
+                                                    <i class="fa-solid fa-trash me-1"></i>
+                                                    Eliminar
+
+                                                </a>
+
                                             </div>
-                                            </div>
-                                        </div>
+
                                         </div>
 
-                                    </td>
-                                </tr>   
+                                    </div>
 
-                            {% endfor %}
-                            
-                        </tbody>
-                    </table>
-                </div>
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr id="sinProductos">
+
+                            <td colspan="7" class="text-center py-5">
+
+                                <i class="fa-solid fa-box-open text-secondary mb-3"
+                                   style="font-size: 3rem;"></i>
+
+                                <h5 class="fw-bold">
+                                    No hay productos registrados
+                                </h5>
+
+                                <p class="text-secondary mb-0">
+                                    Cuando agregues productos, aparecerán aquí.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
             </div>
+
+            <!-- Mensaje cuando no existen resultados -->
+            <div id="sinResultados"
+                 class="text-center py-4 d-none">
+
+                <i class="fa-solid fa-magnifying-glass text-secondary mb-2"
+                   style="font-size: 2rem;"></i>
+
+                <h6 class="fw-bold">
+                    No se encontraron productos
+                </h6>
+
+                <p class="text-secondary mb-0">
+                    No existen productos registrados en esta categoría.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Pie de la tarjeta -->
+        <div class="card-footer bg-light text-secondary py-3">
+
+            <small>
+                <i class="fa-solid fa-circle-info me-1"></i>
+                Desde esta sección puedes agregar, modificar, eliminar y filtrar los productos de tu tienda.
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript para filtrar productos -->
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const filtro = document.getElementById('filtroProducto');
+
+        const filas = document.querySelectorAll(
+            '#tablaProductos tr[data-tipo]'
+        );
+
+        const mensaje = document.getElementById('sinResultados');
+
+        filtro.addEventListener('change', function() {
+
+            const categoriaSeleccionada = filtro.value;
+
+            let productosEncontrados = 0;
+
+            filas.forEach(function(fila) {
+
+                const categoriaProducto = fila.dataset.tipo;
+
+                if (
+                    categoriaSeleccionada === 'todos' ||
+                    categoriaProducto === categoriaSeleccionada
+                ) {
+
+                    fila.style.display = '';
+                    productosEncontrados++;
+
+                } else {
+
+                    fila.style.display = 'none';
+
+                }
+
+            });
+
+            // Mostrar u ocultar mensaje de resultados
+            if (productosEncontrados === 0) {
+
+                mensaje.classList.remove('d-none');
+
+            } else {
+
+                mensaje.classList.add('d-none');
+
+            }
+
+        });
+
+    });
+
+</script>
 
 {% endblock contenido %}

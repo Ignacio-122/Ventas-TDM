@@ -2,56 +2,282 @@
 
 {% block contenido %}
 
-            <div class="container bg-secondary accordion p-3 rounded">
-                <h3 class="text-center text-white">Usuarios registrados</h3>
-                <div class="mt-5 table-responsive">
-                    <table class="table table-dark table-striped">
-                        <thead>
-                          <tr>
-                            <th>Id</th>
+<div class="container py-5">
+
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row justify-content-end align-items-md-center mb-4">
+
+        <div class="mt-3 mt-md-0">
+
+            <span class="badge bg-dark fs-6 p-2">
+                <i class="fa-solid fa-users me-2"></i>
+                {{ usuarios|length }} usuarios registrados
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <!-- Encabezado de la tarjeta -->
+        <div class="card-header bg-dark text-white py-3">
+
+            <h5 class="mb-0 fw-bold">
+                <i class="fa-solid fa-users me-2"></i>
+                Listado de usuarios
+            </h5>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th class="py-3 ps-4">ID</th>
                             <th>Usuario</th>
                             <th>Nombre</th>
                             <th>Apellido</th>
                             <th>Correo</th>
-                            <th>Es administrador</th>
-                            <th>Activo</th>
+                            <th>Administrador</th>
+                            <th>Estado</th>
                             <th>Fecha registro</th>
-                            <th>Acciones</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                  
-                          {% for p in usuarios %}
-                          <td>{{p.id}}</td>
-                          <td>{{p.username}}</td>
-                          <td>{{p.first_name}}</td>
-                          <td>{{p.last_name}}</td>
-                          <td>{{p.email}}</td>
-                          {% if p.is_staff %}
-                            <td> Sí </td>
-                          {% else %}
-                            <td> No </td>
-                          {% endif %}
-                          {% if p.is_active %}
-                            <td> Sí </td>
-                          {% else %}
-                            <td> No </td>
-                          {% endif %}
-                          <td> {{p.date_joined}} </td>
-                          <td> 
-                            <a href="#" role="button" class="btn btn-danger"><i class="fa fa-trash"
-                              aria-hidden="true"></i></a>
-                          </td>
-                          </tr>
-                          {% endfor %}
-                          <tr>
-                        </tbody>
-                      </table>
-                  
-                    </div>
-                    <div class="col-sm-1"></div>
-                  </div>
-                  </div>
-                  
+                            <th class="text-center">Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for p in usuarios %}
+
+                        <tr>
+
+                            <!-- ID -->
+                            <td class="ps-4">
+
+                                <span class="fw-bold">
+                                    #{{ p.id }}
+                                </span>
+
+                            </td>
+
+                            <!-- Usuario -->
+                            <td>
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <span class="bg-secondary-subtle text-dark rounded-circle d-flex align-items-center justify-content-center"
+                                          style="width: 38px; height: 38px;">
+
+                                        <i class="fa-solid fa-user"></i>
+
+                                    </span>
+
+                                    <span class="fw-semibold">
+                                        {{ p.username }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Nombre -->
+                            <td>
+                                {{ p.first_name|default:"Sin nombre" }}
+                            </td>
+
+                            <!-- Apellido -->
+                            <td>
+                                {{ p.last_name|default:"Sin apellido" }}
+                            </td>
+
+                            <!-- Correo -->
+                            <td>
+                                <span class="text-secondary">
+                                    {{ p.email|default:"Sin correo" }}
+                                </span>
+                            </td>
+
+                            <!-- Administrador -->
+                            <td>
+
+                                {% if p.is_staff %}
+
+                                    <span class="badge bg-primary rounded-pill px-3 py-2">
+                                        <i class="fa-solid fa-shield-halved me-1"></i>
+                                        Sí
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary rounded-pill px-3 py-2">
+                                        No
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Estado -->
+                            <td>
+
+                                {% if p.is_active %}
+
+                                    <span class="badge bg-success rounded-pill px-3 py-2">
+                                        <i class="fa-solid fa-check me-1"></i>
+                                        Activo
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger rounded-pill px-3 py-2">
+                                        <i class="fa-solid fa-ban me-1"></i>
+                                        Inactivo
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Fecha de registro -->
+                            <td>
+
+                                <span class="text-secondary">
+                                    {{ p.date_joined|date:"d/m/Y H:i" }}
+                                </span>
+
+                            </td>
+
+                            <!-- Acciones -->
+                            <td>
+
+                                <div class="d-flex justify-content-center gap-2">
+
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalEliminar{{ p.id }}"
+                                            title="Eliminar usuario">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <!-- Modal de confirmación -->
+                                <div class="modal fade"
+                                     id="modalEliminar{{ p.id }}"
+                                     tabindex="-1"
+                                     aria-labelledby="modalEliminarLabel{{ p.id }}"
+                                     aria-hidden="true">
+
+                                    <div class="modal-dialog modal-dialog-centered">
+
+                                        <div class="modal-content text-dark">
+
+                                            <div class="modal-header">
+
+                                                <h5 class="modal-title fw-bold"
+                                                    id="modalEliminarLabel{{ p.id }}">
+
+                                                    ¿Eliminar usuario?
+
+                                                </h5>
+
+                                                <button type="button"
+                                                        class="btn-close"
+                                                        data-bs-dismiss="modal"
+                                                        aria-label="Cerrar">
+                                                </button>
+
+                                            </div>
+
+                                            <div class="modal-body">
+
+                                                ¿Estás seguro de que deseas eliminar al usuario
+                                                <strong>{{ p.username }}</strong>?
+
+                                                <p class="text-danger mb-0 mt-2">
+                                                    Esta acción puede afectar los registros asociados a este usuario.
+                                                </p>
+
+                                            </div>
+
+                                            <div class="modal-footer">
+
+                                                <button type="button"
+                                                        class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">
+
+                                                    Cancelar
+
+                                                </button>
+
+                                                {# Aquí debes colocar la URL de tu vista para eliminar usuarios #}
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="9" class="text-center py-5">
+
+                                <i class="fa-solid fa-users-slash text-secondary mb-3"
+                                   style="font-size: 3rem;"></i>
+
+                                <h5 class="fw-bold">
+                                    No hay usuarios registrados
+                                </h5>
+
+                                <p class="text-secondary mb-0">
+                                    Cuando se registren nuevos usuarios, aparecerán aquí.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- Pie de la tarjeta -->
+        <div class="card-footer bg-light text-secondary py-3">
+
+            <small>
+                <i class="fa-solid fa-circle-info me-1"></i>
+                Desde esta sección puedes consultar los usuarios registrados, sus permisos y su estado.
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock contenido %}

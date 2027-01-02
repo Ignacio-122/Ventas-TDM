@@ -1,1 +1,147 @@
+
 {% extends "pagina/index.html" %}
+
+{% block contenido %}
+
+<div class="container my-5">
+
+    <div class="card bg-secondary text-white border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <div class="row g-0 align-items-center">
+
+            <!-- Imagen del producto -->
+            <div class="col-md-6 p-4">
+
+                <img src="{{ producto.foto.url }}"
+                     class="img-fluid rounded-4 w-100 object-fit-cover"
+                     alt="{{ producto.nombre }}"
+                     style="max-height: 450px;">
+
+            </div>
+
+            <!-- Información del producto -->
+            <div class="col-md-6">
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <span class="badge bg-dark mb-3">
+                        {{ producto.tipo_producto }}
+                    </span>
+
+                    <h1 class="card-title fw-bold mb-3">
+                        {{ producto.nombre }}
+                    </h1>
+
+                    <hr class="border-light">
+
+                    <h5 class="fw-bold mb-3">
+                        Descripción del producto
+                    </h5>
+
+                    <div class="overflow-auto p-2 mb-3"
+                        style="max-height: 200px;">
+
+                        <p class="card-text fs-5 mb-0">
+                            {{ producto.descripcion }}
+                        </p>
+
+                    </div>
+
+                    <hr class="border-light">
+
+                    <!-- Precio -->
+                    <div class="mb-4">
+
+                        <p class="mb-1 text-white-50">
+                            Precio del producto
+                        </p>
+
+                        <h2 class="fw-bold">
+                            ${{ producto.precio }}
+                        </h2>
+
+                    </div>
+
+                    <!-- Stock -->
+                    <div class="mb-4">
+
+                        {% if producto.stock > 0 %}
+
+                            <span class="badge bg-success fs-6">
+                                <i class="fa-solid fa-check"></i>
+                                Disponible: {{ producto.stock }} unidades
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger fs-6">
+                                Sin stock disponible
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Botón agregar al carrito -->
+                    <div class="d-grid">
+
+                        {% if producto.stock > 0 %}
+
+                            <form method="POST"
+                                action="{% url 'agregar_carrito' producto.id_producto %}">
+
+                                {% csrf_token %}
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Selecciona la cantidad:
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        name="cantidad"
+                                        value="1"
+                                        min="1"
+                                        max="{{ producto.stock }}"
+                                        class="form-control"
+                                        required
+                                    >
+
+                                </div>
+
+                                <button type="submit" class="btn btn-dark btn-lg w-100">
+
+                                    <i class="fa-solid fa-cart-shopping me-2"></i>
+
+                                    Añadir al carrito
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <button type="button"
+                                    class="btn btn-dark btn-lg w-100"
+                                    disabled>
+
+                                Producto agotado
+
+                            </button>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock contenido %}

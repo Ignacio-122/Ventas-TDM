@@ -2,57 +2,205 @@
 
 {% block contenido %}
 
-        <div class="container bg-secondary accordion p-3 rounded">
-            <div >
-                <h3 class="text-center text-white">Pedidos registrados</h3>
-            </div>
-            <div class="container">
-                <div class="mt-5 table-responsive">
-                    <table class="table table-dark table-striped">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Usuario</th>
-                                <th>Cantidad de productos</th>
-                                <th>Total pagado</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                                {% for p in pedidos %}
-                    
-                            <tr>    
-                                <td>{{p.id}}</td>
-                                <td>{{p.usuario}}</td>
-                                <td>{{p.cantidad}}</td>
-                                <td>${{p.total_pagado}}</td>
-                                <td>
-                                    <form class= "d-flex" method="POST" action="{% url 'actualizar_estado_pedido' pedido.id_pedido %}">
-                                        {% csrf_token %}
-                                        <select name="estado" class="form-select">
-                                            {% for key, value in pedido.ESTADOS_PEDIDO %}
-                                                <option value="{{ key }}" {% if pedido.estado == key %}selected{% endif %}>{{ value }}</option>
-                                            {% endfor %}
-                                        </select>
-                                        <button type="submit" class="btn btn-primary mt-1">Actualizar</button>
-                                    </form>
-                                </td>
-                                <td>
-                                    <a href="#" role="button" class="btn btn-dark text-light">
+<div class="container py-5">
+
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row justify-content-end align-items-md-center mb-4">
+
+        <div class="mt-3 mt-md-0">
+            <span class="badge bg-dark fs-6 p-2">
+                <i class="fa-solid fa-box me-2"></i>
+                {{ pedidos|length }} pedidos registrados
+            </span>
+        </div>
+
+    </div>
+
+    <!-- Tabla de pedidos -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <div class="card-header bg-dark text-white py-3">
+
+            <h5 class="mb-0 fw-bold">
+                <i class="fa-solid fa-list-check me-2"></i>
+                Pedidos registrados
+            </h5>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th class="py-3 ps-4">N.º Pedido</th>
+                            <th>Usuario</th>
+                            <th>Unidades</th>
+                            <th>Total</th>
+                            <th>Estado del pedido</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for p in pedidos %}
+
+                        <tr>
+
+                            <!-- ID -->
+                            <td class="ps-4">
+
+                                <span class="fw-bold">
+                                    #{{ p.id_pedido }}
+                                </span>
+
+                            </td>
+
+                            <!-- Usuario -->
+                            <td>
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <span class="bg-secondary-subtle text-dark rounded-circle d-flex align-items-center justify-content-center"
+                                          style="width: 38px; height: 38px;">
+
+                                        <i class="fa-solid fa-user"></i>
+
+                                    </span>
+
+                                    <span class="fw-semibold">
+                                        {{ p.usuario.username }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Cantidad -->
+                            <td>
+
+                                <span class="badge bg-secondary rounded-pill px-3 py-2">
+                                    {{ p.cantidad }} unidades
+                                </span>
+
+                            </td>
+
+                            <!-- Total -->
+                            <td>
+
+                                <span class="fw-bold text-success">
+                                    ${{ p.total_pagar }}
+                                </span>
+
+                            </td>
+
+                            <!-- Estado -->
+                            <td>
+
+                                <form method="POST"
+                                      action="{% url 'actualizar_estado_pedido' p.id_pedido %}"
+                                      class="d-flex flex-column flex-xl-row gap-2">
+
+                                    {% csrf_token %}
+
+                                    <select name="estado"
+                                            class="form-select form-select-sm">
+
+                                        {% for key, value in p.ESTADOS_PEDIDO %}
+
+                                            <option value="{{ key }}"
+                                                {% if p.estado == key %}selected{% endif %}>
+
+                                                {{ value }}
+
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-primary btn-sm text-nowrap">
+
+                                        <i class="fa-solid fa-rotate me-1"></i>
+                                        Actualizar
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <!-- Acciones -->
+                            <td>
+
+                                <div class="d-flex justify-content-center gap-2">
+
+                                    <a href="{% url 'detalle_pedido' p.id_pedido %}"
+                                       class="btn btn-outline-dark btn-sm"
+                                       title="Ver detalle">
+
+                                        <i class="fa-solid fa-eye me-1"></i>
                                         Detalle
+
                                     </a>
-                                    <a href="#" role="button" class="btn btn-danger"><i class="fa fa-trash"
-                                            aria-hidden="true"></i></a>
-                                </td>
-                            </tr>   
 
-                                {% endfor %}
-                            
+                                </div>
 
-                        </tbody>
-                    </table>
-                </div>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="text-center py-5">
+
+                                <i class="fa-solid fa-box-open text-secondary mb-3"
+                                   style="font-size: 3rem;"></i>
+
+                                <h5 class="fw-bold">
+                                    No hay pedidos registrados
+                                </h5>
+
+                                <p class="text-secondary mb-0">
+                                    Cuando tus clientes realicen compras,
+                                    aparecerán aquí.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
             </div>
+
+        </div>
+
+        <!-- Pie -->
+        <div class="card-footer bg-light text-secondary py-3">
+
+            <small>
+                <i class="fa-solid fa-circle-info me-1"></i>
+                Desde esta sección puedes consultar los pedidos y actualizar su estado.
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock contenido %}

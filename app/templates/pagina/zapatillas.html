@@ -1,31 +1,68 @@
+
 {% extends "pagina/index.html" %}
 
 {% block contenido %}
-    <div class="d-flex flex-wrap justify-content-center gap-3 p-5"> 
+
+<div class="container py-5">
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
         {% for producto in productos %}
             {% if producto.tipo_producto == 'Zapatilla' %}
-                <div class="card text-bg-secondary text-white text-center" style="width: 18rem;">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ producto.nombre }}</h5>
-                    </div>
-                    <a href="{% url 'detalle_producto' producto.id_producto %}">
-                            <img src="{{ producto.foto.url }}"
-                                class="card-img-top w-100 object-fit-cover"
-                                alt="{{ producto.nombre }}"
-                                height="280">
-                        </a>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item text-bg-secondary text-white border-secondary">
-                            Precio: ${{ producto.precio }}
-                        </li>
-                    </ul>
-                    <div class="card-body">
-                        <a href="#" class="btn btn-dark">
-                            Añadir al carrito
-                        </a>
+
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                        <div class="p-3 bg-light">
+                            <a href="{% url 'detalle_producto' producto.id_producto %}">
+                                <img src="{{ producto.foto.url }}"
+                                     class="card-img-top rounded-3 object-fit-cover"
+                                     alt="{{ producto.nombre }}"
+                                     height="220">
+                            </a>
+                        </div>
+
+                        <div class="card-body text-center d-flex flex-column ">
+
+                            <h5 class="card-title fw-bold text-dark mb-2">
+                                {{ producto.nombre }}
+                            </h5>
+
+                            <p class="text-secondary small mb-3">
+                                Goma de tenis de mesa
+                            </p>
+
+                            <h4 class="fw-bold text-dark mb-3">
+                                ${{ producto.precio }}
+                            </h4>
+
+                            <div class="mt-auto d-grid gap-2">
+
+                                <a href="{% url 'detalle_producto' producto.id_producto %}"
+                                   class="btn btn-outline-dark rounded-pill">
+                                    Ver detalles
+                                </a>
+
+                                <a href="#" class="btn btn-dark rounded-pill">
+                                    <i class="fa-solid fa-cart-shopping me-2"></i>
+                                    Añadir al carrito
+                                </a>
+
+                            </div>
+
+                        </div>
                     </div>
                 </div>
+
             {% endif %}
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fa-solid fa-box-open fa-3x text-secondary mb-3"></i>
+                <h5 class="text-secondary">No hay productos disponibles.</h5>
+            </div>
         {% endfor %}
+
     </div>
+</div>
+
 {% endblock contenido %}
